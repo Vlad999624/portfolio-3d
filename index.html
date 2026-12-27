@@ -2,95 +2,154 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#09090c">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a10">
   <title>Влад | Дизайнер и разработчик</title>
-  <meta name="description" content="Портфолио Влада. Дизайн карточек для маркетплейсов, афиши, инфографика и превью. Разработка сайтов, скриптов и ботов для Telegram.">
-  <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 0v32M0 16h32M5 5l22 22M5 27 27 5' stroke='%23bfabff' stroke-width='5'/%3E%3C/svg%3E">
+  <meta name="description" content="Работы Влада. Дизайн карточек для WB и Ozon, афиши, инфографика, превью и 3D. Разработка сайтов, скриптов и ботов для Telegram.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 0v40M0 20h40M10 2.68l20 34.64M2.68 10l34.64 20M2.68 30l34.64-20M10 37.32 30 2.68' stroke='%23bea4ff' stroke-width='5.6'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="gallery.css">
-  <script defer src="sculpture.js"></script>
+  <script defer src="flip.js"></script>
   <script defer src="app.js"></script>
-  <script defer src="gallery.js"></script>
+  <script defer src="orbit.js"></script>
 </head>
 <body id="top">
+  <a class="skip" href="#works">Перейти к работам</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="tg" viewBox="0 0 24 24"><path d="M21.87 3.73c-.36-.3-.89-.32-1.6-.06L2.95 10.36c-1.58.61-1.6 1.49-.34 1.88l4.44 1.38 10.23-6.46c.5-.31.95-.14.58.2l-8.3 7.5-.32 4.47c.46 0 .66-.21.92-.46l2.17-2.11 4.51 3.34c.83.46 1.43.22 1.64-.77l3.45-14.08c.17-.69.14-1.19-.06-1.52Z"/></symbol>
-    <symbol id="gh" viewBox="0 0 24 24"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.56v-2.17c-3.22.7-3.9-1.36-3.9-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.71 1.26 3.38.96.1-.75.41-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.46-2.31 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.2 1.19a11.3 11.3 0 0 1 5.82 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.74.81 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
-    <symbol id="spark" viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-width="5.6" d="M20 0v40M0 20h40M10 2.68l20 34.64M2.68 10l34.64 20M2.68 30l34.64-20M10 37.32 30 2.68"/></symbol>
-    <symbol id="tiles" viewBox="0 0 20 20"><rect x="1" y="1" width="7.5" height="7.5" rx="1.7"/><rect x="11.5" y="1" width="7.5" height="7.5" rx="1.7"/><rect x="1" y="11.5" width="7.5" height="7.5" rx="1.7"/><rect x="11.5" y="11.5" width="7.5" height="7.5" rx="1.7"/></symbol>
+    <symbol id="mark" viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-width="5.6" d="M20 0v40M0 20h40M10 2.68l20 34.64M2.68 10l34.64 20M2.68 30l34.64-20M10 37.32 30 2.68"/></symbol>
+    <symbol id="telegram" viewBox="0 0 24 24"><path d="M22.4 3.9c.28-1.42-.73-1.97-2.02-1.47L2 9.67c-1.78.71-1.74 1.68-.31 2.13l4.7 1.47L17.3 6.4c.52-.31.98-.14.59.21l-8.83 7.98-.34 4.77c.49 0 .71-.22.97-.49l2.32-2.24 4.79 3.56c.89.49 1.52.24 1.75-.82Z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.56v-2.17c-3.22.7-3.9-1.36-3.9-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.71 1.26 3.38.96.1-.75.41-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.46-2.31 1.19-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.2 1.19a11.3 11.3 0 0 1 5.82 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.74.81 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="tiles" viewBox="0 0 24 24">
+      <rect x="1" y="1" width="9.4" height="9.4" rx="2.65"/><rect x="13.6" y="1" width="9.4" height="9.4" rx="2.65"/>
+      <rect x="1" y="13.6" width="9.4" height="9.4" rx="2.65"/><rect x="13.6" y="13.6" width="9.4" height="9.4" rx="2.65"/>
+    </symbol>
+    <symbol id="shop" viewBox="0 0 24 24"><path d="M4.6 7h14.8l1.5 12.1a2.1 2.1 0 0 1-2.1 2.4H5.2a2.1 2.1 0 0 1-2.1-2.4L4.6 7Zm3.9 2V5.8a3.5 3.5 0 0 1 7 0V9"/></symbol>
+    <symbol id="graphic" viewBox="0 0 24 24"><path d="M10 3A9.2 9.2 0 1 0 21 14H10V3ZM14 2v8h8a9.3 9.3 0 0 0-8-8Z"/></symbol>
+    <symbol id="poster" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="m4 15 5-5 5.5 5.5m-2-2 3.3-3.2L20 14.5M8 18h6"/><circle cx="14" cy="7" r="1" fill="currentColor"/></symbol>
+    <symbol id="video" viewBox="0 0 24 24"><rect x="1.8" y="4.3" width="20.4" height="15.4" rx="4"/><path d="M10 9v6l5.5-3Z" stroke-width="1.5" fill="currentColor"/></symbol>
+    <symbol id="model" viewBox="0 0 24 24"><path d="m12 1.9 9 5v10.2l-9 5-9-5V6.9l9-5Zm-9 5 9 5 9-5m-9 5v10.2"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4.8 15H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h8a2 2 0 0 1 2 2v.8"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
   </svg>
-  <header class="wrap">
-    <a class="wordmark" href="#top" aria-label="Влад, в начало">vlad<svg aria-hidden="true"><use href="#spark"/></svg></a>
-    <nav id="navigation" aria-label="Разделы сайта">
-      <a href="#works">Работы</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a>
+
+  <header class="wrap mast">
+    <a class="wordmark" href="#top" aria-label="Влад, в начало">vlad<svg aria-hidden="true"><use href="#mark"/></svg></a>
+    <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Меню"><span></span><span></span></button>
+    <nav id="navigation" aria-label="Основная навигация">
+      <a href="#top" aria-current="location">Главная</a>
+      <a href="#works">Работы</a>
+      <a href="#about">Обо мне</a>
+      <a href="#contact">Контакты</a>
     </nav>
-    <a class="button write" href="https://t.me/upmunnet" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#tg"/></svg>Написать мне</a>
-    <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+    <a class="btn write" href="https://t.me/upmunnet" target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true"><use href="#telegram"/></svg>Написать мне
+    </a>
   </header>
+
   <main>
-    <div class="hero wrap">
+    <div class="wrap hero">
       <div class="intro">
-        <p class="hello"><span>Привет, я <strong>Влад</strong></span><svg viewBox="0 0 28 27" aria-hidden="true"><path d="m2 14 3-11m5.5 14L21 5m-6 19 10-3" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg></p>
-        <h1>Дизайнер и<br><span>разработчик</span></h1>
-        <p class="lead">Создаю сайты, графику и Telegram‑ботов. <br>Пишу скрипты и работаю с&nbsp;ИИ.</p>
+        <p class="hello">Привет, я Влад<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M5 15 6 3M12 17 24 5M17 25l12-3" stroke="currentColor" stroke-linecap="round" stroke-width="3.6" fill="none"/></svg></p>
+        <h1>Дизайнер<span class="sr"> и </span><svg class="and" aria-hidden="true" viewBox="0 0 104 99"><path d="M91 46C75 68 45 93 23 88C9 85 10 71 20 60C34 44 69 37 75 20C82 1 44 7 36 23C26 43 57 77 91 89" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round"/></svg><br><span class="role">разработчик</span></h1>
+        <p class="lead">Делаю сайты, афиши и карточки товаров.<br> Пишу скрипты и ботов для Telegram.</p>
         <div class="buttons">
-          <a class="button primary" href="#works"><svg aria-hidden="true"><use href="#tiles"/></svg>Смотреть работы</a>
-          <a class="button github" href="https://github.com/Vlad999624" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#gh"/></svg>GitHub</a>
+          <a class="btn primary" href="#works"><svg aria-hidden="true"><use href="#tiles"/></svg>Смотреть работы</a>
+          <a class="btn github" href="https://github.com/Vlad999624" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
         </div>
       </div>
-      <div class="art">
-        <canvas id="sky" width="660" height="550"></canvas>
-        <img src="assets/knot.webp" alt="" width="1254" height="1254" fetchpriority="high">
-        <canvas id="model" width="660" height="550" aria-hidden="true"></canvas>
-        <canvas id="orbit" width="660" height="550" aria-hidden="true"></canvas>
-        <button class="motion" aria-label="Остановить анимацию" title="Остановить анимацию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+      <div class="space" aria-hidden="true">
+        <canvas id="stars" width="820" height="650"></canvas>
+        <svg class="rings" viewBox="0 0 740 600" fill="none">
+          <defs>
+            <linearGradient id="arc"><stop stop-color="#b99afc" stop-opacity=".62"/><stop offset=".45" stop-color="#b99afc" stop-opacity=".05"/><stop offset="1" stop-color="#b99afc" stop-opacity=".54"/></linearGradient>
+          </defs>
+          <g stroke="url(#arc)" fill="none">
+            <ellipse cx="371" cy="299" rx="353" ry="144" transform="rotate(-24 371 299)"/>
+            <ellipse opacity=".45" cx="373" cy="302" rx="317" ry="191" transform="rotate(32 373 302)"/>
+          </g>
+        </svg>
+        <img class="sat design" src="assets/design.webp" alt="" width="400" height="400">
+        <img class="sat code" src="assets/code.webp" alt="" width="400" height="400">
+        <img class="sat glint" src="assets/glint.webp" alt="" width="400" height="400">
+        <img class="sat cursor" src="assets/pointer.webp" alt="" width="400" height="400">
+        <img class="astro" src="assets/hero.webp" alt="" width="1400" height="1400" fetchpriority="high" draggable="false">
       </div>
     </div>
-    <section class="wrap works" id="works">
+    <section class="wrap works" id="works" aria-labelledby="gallery-title">
       <div class="toolbar">
-        <h2>Мои работы</h2>
-        <div class="filters" role="group" aria-label="Фильтр по виду работ">
-          <button aria-pressed="true" data-kind="all">Все работы</button>
-          <button aria-pressed="false" data-kind="shop">Карточки WB и Ozon</button>
-          <button aria-pressed="false" data-kind="info">Инфографика</button>
-          <button aria-pressed="false" data-kind="design">Афиши</button>
-          <button aria-pressed="false" data-kind="cover">Превью</button>
+        <h2 id="gallery-title">Мои работы<sup id="count"></sup></h2>
+        <div class="filters" role="group" aria-label="Категории работ">
+          <button data-kind="all" aria-pressed="true"><svg aria-hidden="true"><use href="#tiles"/></svg>Все</button>
+          <button data-kind="shop" aria-pressed="false"><svg class="line" aria-hidden="true"><use href="#shop"/></svg>Карточки</button>
+          <button data-kind="info" aria-pressed="false"><svg class="line" aria-hidden="true"><use href="#graphic"/></svg>Инфографика</button>
+          <button data-kind="poster" aria-pressed="false"><svg class="line" aria-hidden="true"><use href="#poster"/></svg>Афиши</button>
+          <button data-kind="cover" aria-pressed="false"><svg class="line" aria-hidden="true"><use href="#video"/></svg>Превью</button>
+          <button data-kind="3d" aria-pressed="false"><svg class="line" aria-hidden="true"><use href="#model"/></svg>3D</button>
         </div>
       </div>
-      <div class="grid" aria-label="Галерея работ"></div>
-      <noscript>Включите JavaScript, чтобы открыть галерею макетов.</noscript>
-      <p class="note" aria-live="polite"></p>
+      <p class="note" role="status"></p>
+      <noscript>Чтобы открыть галерею и перелистывать работы, включите JavaScript в браузере.</noscript>
+      <div class="grid"></div>
+      <template id="card">
+        <button class="card" aria-haspopup="dialog">
+          <span class="paper">
+            <span class="loading">Загружаю макет…</span>
+            <img width="810" height="1080" alt="">
+            <span class="enlarge"><svg class="line" aria-hidden="true"><use href="#expand"/></svg></span>
+          </span>
+          <span class="caption"><strong></strong><small></small></span>
+        </button>
+      </template>
     </section>
-    <section class="about wrap" id="about">
+
+    <section class="wrap about" id="about">
       <h2>Обо мне</h2>
-      <div>
+      <div class="bio">
         <p>Меня зовут Влад, мне 15 лет. Уже три года я занимаюсь графическим дизайном и программированием.</p>
-        <p>Могу оформить карточки для магазина, собрать сайт и подключить бота, который отправит вам заявки в Telegram. Для поиска идей, работы с графикой и проверки кода использую ИИ.</p>
+        <p>Могу оформить карточки для WB и Ozon, собрать сайт и подключить бота, который отправит вам заявки в Telegram. Для поиска идей, работы с графикой и проверки кода использую ИИ.</p>
         <h3>С чем работаю</h3>
-        <ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>JSON</li><li>Java</li><li>Python</li><li>Rust</li><li>PHP</li></ul>
+        <ul class="tools">
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#f06431" d="M2 1h20l-1.9 20L12 23l-8.1-2Z"/><path fill="#fff" d="M6 5h12l-.2 2.6H9l.2 2.3h8.4L17 17l-5 1.5L7 17l-.3-3.6h2.5l.2 1.6 2.6.7 2.6-.7.2-2.6h-8Z"/></svg>HTML</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#438ff7" d="M2 1h20l-1.9 20L12 23l-8.1-2Z"/><path fill="#fff" d="M6 5h12l-1 12-5 1.5L7 17l-.3-3.6h2.6l.1 1.6 2.6.7 2.6-.7.2-2.6H8.5l-.2-2.5H15l.2-2.3H6.3Z"/></svg>CSS</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="3" fill="#f6db50"/><path fill="#191619" d="m5.5 18 2-1c.3.8 1 1.5 1.7 1.4.8 0 1.1-.5 1.1-1.5V10h2.3v7c0 2.7-1.6 3.6-3.5 3.6-2 0-3-.9-3.6-2.6Zm8.1.1 2-1.1q1.2 2 2.9 1.4c1.4-.5.9-1.7-.5-2.3l-1.1-.5q-3.1-1.3-2.6-3.6c.5-2.5 4.8-3.5 6.6-.6l-1.8 1.2c-.9-1.4-2.8-1-2.6.2.2.8 1.6 1.1 2.7 1.7 3.7 1.7 2.5 6.1-1.5 6.1-1.8 0-3.3-.9-4.1-2.5Z"/></svg>JavaScript</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#65a8d7" d="M12 1c-6 0-5.7 2-5.7 5.1h6V7H4c-4.5 0-4.6 10 .2 10h1.1v-3A3 3 0 0 1 8 11.3h6.9c1.8 0 2.9-1.4 2.9-3.1V4.4C17.8 2 15.5 1 12 1Z"/><path fill="#ffda54" d="M12 23c6 0 5.7-2 5.7-5.1h-6V17H20c4.5 0 4.6-10-.2-10h-1.1v3a3 3 0 0 1-2.7 2.7H9.1c-1.8 0-2.9 1.4-2.9 3.1v3.8C6.2 22 8.5 23 12 23Z"/><circle fill="#17161a" cx="9.3" cy="3.8" r="1"/><circle fill="#17161a" cx="14.7" cy="20.2" r="1"/></svg>Python</li>
+          <li><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path stroke="#ff925f" d="M13.5 2C14 6 7 6 11 10m5-5c0 2-4 3-2 5"/><path stroke="#89c8fc" d="M5 12h12l-1 5c-.6 3-9.4 3-10 0l-1-5Zm12 1c5-2 5 4-.6 4.5M4 21c3 1 12 1 15 0"/></svg>Java</li>
+          <li><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3c-6 0 0 9-6 9 6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9" stroke="#ded8ff" stroke-width="2.6"/></svg>JSON</li>
+          <li><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.1" stroke="#f6af87" stroke-width="3.1" stroke-dasharray="2 1.6"/><path d="M8.8 16.5v-9h4c3.5 0 3.5 5 0 5h-3l1 .1h2l3.2 3.9" stroke="#f6af87" stroke-width="2.5"/></svg>Rust</li>
+          <li><svg aria-hidden="true" viewBox="0 0 30 24"><ellipse cx="15" cy="12" rx="15" ry="8.5" fill="#a5a9e9"/><path class="line" d="m4 17 1.7-8H8c3 0 2 5-1 5H5m7 0 1.5-7m-.6 3.5c4-3 5-1 4.4 1L16.8 14m2.8 3 1.7-8h2.4c3 0 2 5-1 5H21" stroke="#151324" stroke-width="2"/></svg>PHP</li>
+        </ul>
       </div>
     </section>
-    <section id="contact" class="contact wrap">
-      <h2>Обсудим проект<span>?</span></h2>
-      <p>Напишите в Telegram, что нужно сделать и к какому сроку.</p>
-      <div class="buttons">
-        <a class="button primary" href="https://t.me/upmunnet" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#tg"/></svg>@upmunnet</a>
-        <a class="button" href="https://github.com/Vlad999624" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#gh"/></svg>Vlad999624</a>
+    <section class="wrap contact" id="contact">
+      <div>
+        <h2>Обсудим проект<span>?</span></h2>
+        <p>Напишите в Telegram, что нужно сделать и к какому сроку.</p>
+        <div class="buttons">
+          <a class="btn primary" href="https://t.me/upmunnet" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#telegram"/></svg>@upmunnet</a>
+          <button class="round copy" aria-label="Скопировать адрес в Telegram" title="Скопировать адрес в Telegram"><svg class="line" aria-hidden="true"><use href="#copy"/></svg></button>
+          <a class="btn github" href="https://github.com/Vlad999624" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>Vlad999624</a>
+        </div>
+        <span class="copied" role="status"></span>
       </div>
+      <img class="plane" width="740" height="740" loading="lazy" src="assets/plane.webp" alt="">
     </section>
   </main>
-  <footer class="wrap"><span>© Влад</span><a href="#top">Наверх</a></footer>
-  <dialog aria-labelledby="slide-title">
+  <footer class="wrap">
+    <span>© Влад</span>
+    <a href="#top">Наверх <svg class="line" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="title">
     <div class="viewer">
-      <button class="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
-      <div class="full"><img width="539" height="718" alt=""></div>
-      <div class="controls">
-        <button class="previous" aria-label="Предыдущая работа"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-        <div aria-live="polite"><h3 id="slide-title"></h3><span></span></div>
-        <button class="next" aria-label="Следующая работа"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button class="round close" aria-label="Закрыть"><svg class="line" aria-hidden="true"><use href="#close"/></svg></button>
+      <div class="sheet"></div>
+      <button class="round prev" aria-label="Предыдущая работа"><svg class="line" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <div class="info" aria-live="polite">
+        <h2 id="title"></h2>
+        <p><span id="category"></span> · <span id="position"></span></p>
       </div>
+      <button class="round next" aria-label="Следующая работа"><svg class="line" aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
   </dialog>
 </body>
