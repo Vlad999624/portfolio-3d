@@ -1,0 +1,8 @@
+.card{--rx:0deg;--ry:0deg;--gx:50%;--gy:50%;perspective:900px}
+.card .frame{transform:translateY(12px) rotateX(10deg) rotateY(-5deg);transform-style:preserve-3d;opacity:.82;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .5s ease,filter .35s ease}
+.card.in-view .frame{transform:translateY(0) rotateX(var(--rx)) rotateY(var(--ry));opacity:1}
+.card .frame::after{content:'';position:absolute;inset:-1px;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.32),rgba(196,174,255,.09) 20%,transparent 48%);mix-blend-mode:screen;opacity:0;transition:opacity .28s}
+.card:hover .frame::after{opacity:1}
+.card:hover .frame{filter:saturate(1.05) contrast(1.03)}
+@media(hover:none){.card .frame::after{opacity:.13;background:linear-gradient(125deg,transparent 25%,rgba(216,202,255,.18) 48%,transparent 70%)}}
+@media(prefers-reduced-motion:reduce){.card .frame,.card.in-view .frame{opacity:1;transform:none!important;transition:none}.card .frame::after{display:none}}
